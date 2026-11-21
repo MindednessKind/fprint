@@ -20,9 +20,19 @@
 
 ## 编译
 
+源码位于 `src/`，根目录 `Makefile` 是构建入口：
+
 ```bash
-go build -trimpath -ldflags "-s -w" -o fprint .
-bash build.sh        # 六平台 -> dist/
+make                 # 当前平台 -> dist/fprint(.exe)
+make windows-amd64   # 单目标
+make cross           # 六平台 -> dist/
+make test            # go test ./...
+```
+
+Windows 上用 `mingw32-make` 替代 `make`。Go 不在 PATH 时显式传入：
+
+```bash
+mingw32-make GO=D:/Tools/go/bin/go.exe cross
 ```
 
 ## 用法
